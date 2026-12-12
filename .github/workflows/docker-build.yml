@@ -27,4 +27,4 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          tags: 1332007/docker-kubernetes-project:latest
+          tags: youssefgamal5270/docker-kubernetes-project:latest
