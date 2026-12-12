@@ -1,0 +1,11 @@
+project/
+│
+├── src/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── Dockerfile
+│
+└── k8s/
+    └── deployment.yaml
