@@ -1,0 +1,27 @@
+
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+  name: docker-kubernetes-project
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: docker-kubernetes-project
+
+  template:
+    metadata:
+      labels:
+        app: docker-kubernetes-project
+
+    spec:
+      containers:
+        - name: web-container
+          image: youssefgamal5270/docker-kubernetes-project:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
