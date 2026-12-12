@@ -3,14 +3,14 @@
   https://templatemo.com/tm-633-celadon
 */
 
-(function() {
+(function () {
     "use strict";
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* ---------- sound engine ---------- */
     /* an AudioContext only starts on a real activation, so the control shows a pending
        state and an honest cue until resume() actually reports running */
-    var Sound = (function() {
+    var Sound = (function () {
         var ctx = null,
             comp = null,
             master = null,
@@ -142,7 +142,7 @@
         var voices = {
             /* hover: a rounded breath rather than a tap, 18ms rise so there is no snap, no noise,
                D5 settling a shade flat with an octave below for warmth, both at a whisper */
-            tick: function() {
+            tick: function () {
                 var f = jit(587);
                 pad({
                     f: [
@@ -166,7 +166,7 @@
                     ]
                 });
             },
-            press: function() {
+            press: function () {
                 tone({
                     type: "sine",
                     f: 520,
@@ -180,7 +180,7 @@
                     g: .05
                 });
             },
-            detent: function() {
+            detent: function () {
                 tone({
                     type: "sine",
                     f: 600,
@@ -191,7 +191,7 @@
             },
             /* rail: a short breath that bends a whole tone in the direction the cards are moving,
                A4 up to B4 going forward, B4 down to A4 going back, same envelope family as the slab */
-            glide: function(dir) {
+            glide: function (dir) {
                 var up = dir >= 0;
                 pad({
                     f: [
@@ -217,7 +217,7 @@
                     ]
                 });
             },
-            thud: function() {
+            thud: function () {
                 body({
                     cut: 260,
                     d: .17,
@@ -234,7 +234,7 @@
             /* the slab: one breath. E4 eases up a minor third to G4 over the widen, the level
                dips slightly as it travels, then swells once at the arrival and fades. The swell
                is the ending, and it has no attack of its own, so it cannot read as a second sound */
-            slab: function() {
+            slab: function () {
                 pad({
                     f: [
                         [0, 330],
@@ -260,7 +260,7 @@
                     ]
                 });
             },
-            slideOpen: function() {
+            slideOpen: function () {
                 pad({
                     f: [
                         [0, 330],
@@ -285,7 +285,7 @@
                     ]
                 });
             },
-            slideClose: function() {
+            slideClose: function () {
                 pad({
                     f: [
                         [0, 392],
@@ -310,7 +310,7 @@
                     ]
                 });
             },
-            openq: function() {
+            openq: function () {
                 tone({
                     type: "sine",
                     f: 430,
@@ -324,7 +324,7 @@
                     g: .04
                 });
             },
-            closeq: function() {
+            closeq: function () {
                 tone({
                     type: "sine",
                     f: 560,
@@ -338,7 +338,7 @@
                     g: .035
                 });
             },
-            onSw: function() {
+            onSw: function () {
                 tone({
                     type: "sine",
                     f: 500,
@@ -347,7 +347,7 @@
                     g: .12
                 });
             },
-            offSw: function() {
+            offSw: function () {
                 tone({
                     type: "sine",
                     f: 700,
@@ -356,7 +356,7 @@
                     g: .11
                 });
             },
-            drop: function() {
+            drop: function () {
                 body({
                     cut: 240,
                     d: .28,
@@ -370,7 +370,7 @@
                     g: .11
                 });
             },
-            chime: function() {
+            chime: function () {
                 tone({
                     type: "sine",
                     f: 660,
@@ -401,23 +401,23 @@
             if (now - lastTry < 250) return;
             lastTry = now;
             if (!ctx && !build()) return;
-            ctx.resume().then(function() {
+            ctx.resume().then(function () {
                 if (ctx.state === "running") {
                     armed = true;
                     paint();
                     for (var i = 0; i < events.length; i++) window.removeEventListener(events[i], arm, true);
                 }
-            }).catch(function() {});
+            }).catch(function () { });
         }
         for (var e = 0; e < events.length; e++) window.addEventListener(events[e], arm, true);
 
         if (btn) {
-            btn.addEventListener("click", function() {
+            btn.addEventListener("click", function () {
                 enabled = !enabled;
                 paint();
                 if (enabled) {
                     arm();
-                    setTimeout(function() {
+                    setTimeout(function () {
                         play("press");
                     }, 60);
                 }
@@ -426,7 +426,7 @@
         paint();
         return {
             play: play,
-            on: function() {
+            on: function () {
                 return ready();
             }
         };
@@ -434,7 +434,7 @@
 
     /* ---------- header shadow ---------- */
     var top = document.getElementById("top");
-    var onScroll = function() {
+    var onScroll = function () {
         top.classList.toggle("stuck", window.scrollY > 12);
     };
     window.addEventListener("scroll", onScroll, {
@@ -456,16 +456,16 @@
         burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         if (open !== was) Sound.play(open ? "drop" : "slideClose");
     }
-    burger.addEventListener("click", function() {
+    burger.addEventListener("click", function () {
         setDrawer(!drawer.classList.contains("on"));
     });
-    scrim.addEventListener("click", function() {
+    scrim.addEventListener("click", function () {
         setDrawer(false);
     });
-    drawer.addEventListener("click", function(e) {
+    drawer.addEventListener("click", function (e) {
         if (e.target.closest("a")) setDrawer(false);
     });
-    document.addEventListener("keydown", function(e) {
+    document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") setDrawer(false);
     });
 
@@ -476,8 +476,8 @@
         for (var i = 0; i < items.length; i++) items[i].classList.add("in");
     }
     if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function(entries) {
-            entries.forEach(function(en) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
                 if (en.isIntersecting) {
                     en.target.classList.add("in");
                     io.unobserve(en.target);
@@ -496,14 +496,14 @@
     /* ---------- back to top, retreats with the hero ---------- */
     var hero = document.querySelector(".hero");
     if ("IntersectionObserver" in window && hero) {
-        var ho = new IntersectionObserver(function(en) {
+        var ho = new IntersectionObserver(function (en) {
             document.body.classList.toggle("away", en[0].intersectionRatio < 0.5);
         }, {
             threshold: [0, .25, .5, .75, 1]
         });
         ho.observe(hero);
     }
-    document.getElementById("up").addEventListener("click", function() {
+    document.getElementById("up").addEventListener("click", function () {
         window.scrollTo({
             top: 0,
             behavior: reduce ? "auto" : "smooth"
@@ -519,7 +519,7 @@
             cx = 0,
             cy = 0,
             hRaf = null;
-        var pump = function() {
+        var pump = function () {
             cx += (tx - cx) * 0.07;
             cy += (ty - cy) * 0.07;
             for (var i = 0; i < layers.length; i++) {
@@ -534,7 +534,7 @@
                 hRaf = null;
             }
         };
-        window.addEventListener("pointermove", function(e) {
+        window.addEventListener("pointermove", function (e) {
             var r = stage.getBoundingClientRect();
             tx = ((e.clientX - (r.left + r.width / 2)) / r.width) * 2;
             ty = ((e.clientY - (r.top + r.height / 2)) / r.height) * 2;
@@ -557,7 +557,7 @@
         }
         var t0 = performance.now(),
             dur = 1200;
-        var tick = function(now) {
+        var tick = function (now) {
             var p = Math.min(1, (now - t0) / dur);
             var e = 1 - Math.pow(1 - p, 3);
             el.textContent = Math.round(to * e).toLocaleString() + sfx;
@@ -566,8 +566,8 @@
         requestAnimationFrame(tick);
     }
     if ("IntersectionObserver" in window) {
-        var no = new IntersectionObserver(function(en) {
-            en.forEach(function(x) {
+        var no = new IntersectionObserver(function (en) {
+            en.forEach(function (x) {
                 if (x.isIntersecting) {
                     runNum(x.target);
                     no.unobserve(x.target);
@@ -577,7 +577,7 @@
             threshold: 0.5
         });
         for (var n = 0; n < nums.length; n++) no.observe(nums[n]);
-        setTimeout(function() {
+        setTimeout(function () {
             for (var n = 0; n < nums.length; n++) runNum(nums[n]);
         }, 3000);
     } else {
@@ -721,14 +721,14 @@
             snap = Math.max(minX, Math.min(0, -(cards[i].offsetLeft - padL)));
             kick();
         }
-        prevB.addEventListener("click", function() {
+        prevB.addEventListener("click", function () {
             goTo(nearest() - 1);
         });
-        nextB.addEventListener("click", function() {
+        nextB.addEventListener("click", function () {
             goTo(nearest() + 1);
         });
 
-        view.addEventListener("pointerdown", function(e) {
+        view.addEventListener("pointerdown", function (e) {
             down = true;
             promoted = false;
             snap = null;
@@ -738,7 +738,7 @@
             lastP = e.clientX;
             lastT = performance.now();
         });
-        view.addEventListener("pointermove", function(e) {
+        view.addEventListener("pointermove", function (e) {
             if (!down) return;
             var travel = e.clientX - startPointer;
             if (!promoted) {
@@ -747,7 +747,7 @@
                 view.classList.add("dragging");
                 try {
                     view.setPointerCapture(e.pointerId);
-                } catch (err) {}
+                } catch (err) { }
             }
             x = startX + travel;
             if (x > 0) x = x * 0.35;
@@ -785,10 +785,10 @@
         view.addEventListener("lostpointercapture", endDrag);
         window.addEventListener("pointerup", endDrag);
         window.addEventListener("blur", endDrag);
-        view.addEventListener("dragstart", function(e) {
+        view.addEventListener("dragstart", function (e) {
             e.preventDefault();
         });
-        view.addEventListener("wheel", function() {
+        view.addEventListener("wheel", function () {
             snap = null;
         }, {
             passive: true
@@ -803,7 +803,7 @@
     }
 
     /* ---------- delegated interface voices ---------- */
-    window.addEventListener("click", function(e) {
+    window.addEventListener("click", function (e) {
         if (e.target.closest(".sbtn")) return;
         if (e.target.closest("#create")) Sound.play("chime");
         else if (e.target.closest(".btn")) Sound.play("press");
@@ -812,7 +812,7 @@
     var lastHover = 0,
         lastEl = null;
     var hoverSel = ".nav a, .drawer a, .chip, .btn, .arw, .stave:not(.open), .q, .switch, .footbar a, .up, .sbtn, .brand";
-    window.addEventListener("pointerover", function(e) {
+    window.addEventListener("pointerover", function (e) {
         if (e.pointerType && e.pointerType !== "mouse") return;
         var el = e.target.closest(hoverSel);
         if (!el || el === lastEl) return;
@@ -822,7 +822,7 @@
         lastHover = now;
         Sound.play("tick");
     }, true);
-    window.addEventListener("pointerout", function(e) {
+    window.addEventListener("pointerout", function (e) {
         if (lastEl && !lastEl.contains(e.relatedTarget)) lastEl = null;
     }, true);
 
@@ -841,11 +841,11 @@
             }
         }
         for (var s = 0; s < staves.length; s++) {
-            (function(el) {
-                el.addEventListener("click", function() {
+            (function (el) {
+                el.addEventListener("click", function () {
                     openStave(el);
                 });
-                el.addEventListener("keydown", function(e) {
+                el.addEventListener("keydown", function (e) {
                     if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
                         openStave(el);
@@ -901,10 +901,10 @@
                 }
             }
         }
-        sw.addEventListener("click", function() {
+        sw.addEventListener("click", function () {
             setYear(sw.getAttribute("aria-checked") !== "true");
         });
-        sw.addEventListener("keydown", function(e) {
+        sw.addEventListener("keydown", function (e) {
             if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
                 setYear(sw.getAttribute("aria-checked") !== "true");
@@ -921,11 +921,11 @@
         Sound.play(open ? "openq" : "closeq");
     }
     for (var q = 0; q < qs.length; q++) {
-        (function(el) {
-            el.addEventListener("click", function() {
+        (function (el) {
+            el.addEventListener("click", function () {
                 toggleQ(el);
             });
-            el.addEventListener("keydown", function(e) {
+            el.addEventListener("keydown", function (e) {
                 if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     toggleQ(el);
